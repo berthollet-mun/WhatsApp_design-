@@ -309,30 +309,31 @@ class MessageSection extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      message['senderName'],
-                                      style: GoogleFonts.inter(
-                                        color: Colors.grey,
-                                        fontSize: isDesktop ? 18 : 15,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    Wrap(
-                                      children: [
-                                        Text(
-                                          message['message'],
-                                          style: GoogleFonts.inter(
-                                            color: Colors.black87,
-                                            fontSize: isDesktop ? 18 : 15,
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        message['senderName'],
+                                        style: GoogleFonts.inter(
+                                          color: Colors.grey,
+                                          fontSize: isDesktop ? 18 : 15,
+                                          fontWeight: FontWeight.w600,
                                         ),
-                                      ],
-                                    ),
-                                  ],
+                                      ),
+                                      Text(
+                                        message['message'],
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 1,
+                                        style: GoogleFonts.inter(
+                                          color: Colors.black87,
+                                          fontSize: isDesktop ? 18 : 15,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                                 Column(
                                   children: [
